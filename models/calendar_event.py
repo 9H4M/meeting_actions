@@ -5,14 +5,11 @@ class CalendarEvent(models.Model):
     _inherit = "calendar.event"
 
     followup_activity_ids = fields.One2many(
-        "mail.activity",
-        "calendar_event_id",
-        string="Follow-up Actions",
-        domain=[("activity_type_id.category", "=", "default")],
+        "mail.activity", "calendar_event_id", string="Follow-up Actions (Pending)"
     )
 
     followup_count = fields.Integer(
-        string="Follow-up Count", compute="_compute_followup_count", store=True
+        string="Pending Follow-ups", compute="_compute_followup_count", store=True
     )
 
     @api.depends("followup_activity_ids")

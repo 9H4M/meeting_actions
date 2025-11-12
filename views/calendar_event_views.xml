@@ -12,40 +12,60 @@
                 <!-- Add Follow-up Actions tab -->
                 <xpath expr="//notebook" position="inside">
                     <page string="Follow-up Actions" name="followup_actions">
-                        <field name="followup_activity_ids" 
-                               context="{'default_calendar_event_id': active_id, 'default_res_model': 'calendar.event', 'default_res_id': active_id}">
-                            <tree string="Follow-up Actions" editable="bottom">
-                                <field name="res_model_id" invisible="1"/>
-                                <field name="res_model" invisible="1"/>
-                                <field name="res_id" invisible="1"/>
-                                <field name="activity_type_id"/>
-                                <field name="summary" placeholder="e.g., Send proposal, Follow up call"/>
-                                <field name="date_deadline"/>
-                                <field name="user_id"/>
-                                <field name="state" invisible="1"/>
-                            </tree>
-                            <form string="Follow-up Action">
-                                <sheet>
-                                    <group>
+                        <group string="Pending Actions">
+                            <field name="followup_activity_ids" 
+                                   nolabel="1"
+                                   context="{'default_calendar_event_id': active_id, 'default_res_model': 'calendar.event', 'default_res_id': active_id}">
+                                <tree string="Pending Follow-up Actions" 
+                                      decoration-danger="date_deadline &lt; current_date">
+                                    <field name="res_model_id" invisible="1"/>
+                                    <field name="res_model" invisible="1"/>
+                                    <field name="res_id" invisible="1"/>
+                                    <field name="activity_type_id"/>
+                                    <field name="summary" placeholder="e.g., Send proposal, Follow up call"/>
+                                    <field name="date_deadline"/>
+                                    <field name="user_id"/>
+                                    <button name="action_done" 
+                                            string="Done" 
+                                            type="object" 
+                                            icon="fa-check"
+                                            confirm="Mark this action as done?"/>
+                                </tree>
+                                <form string="Follow-up Action">
+                                    <header>
+                                        <button name="action_done" 
+                                                string="Mark as Done" 
+                                                type="object" 
+                                                class="oe_highlight"
+                                                confirm="Mark this action as done?"/>
+                                    </header>
+                                    <sheet>
                                         <group>
-                                            <field name="res_model_id" invisible="1"/>
-                                            <field name="res_model" invisible="1"/>
-                                            <field name="res_id" invisible="1"/>
-                                            <field name="activity_type_id"/>
-                                            <field name="summary"/>
-                                            <field name="date_deadline"/>
+                                            <group>
+                                                <field name="res_model_id" invisible="1"/>
+                                                <field name="res_model" invisible="1"/>
+                                                <field name="res_id" invisible="1"/>
+                                                <field name="activity_type_id"/>
+                                                <field name="summary"/>
+                                                <field name="date_deadline"/>
+                                            </group>
+                                            <group>
+                                                <field name="user_id"/>
+                                            </group>
                                         </group>
                                         <group>
-                                            <field name="user_id"/>
-                                            <field name="state"/>
+                                            <field name="note" placeholder="Additional notes..."/>
                                         </group>
-                                    </group>
-                                    <group>
-                                        <field name="note" placeholder="Additional notes..."/>
-                                    </group>
-                                </sheet>
-                            </form>
-                        </field>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </group>
+                        
+                        <separator string="Completed Actions"/>
+                        <p class="text-muted">
+                            When you mark an action as done, it will be logged in the meeting's message history. 
+                            Scroll down to the <b>Messages</b> section at the bottom of this form to see all completed actions.
+                        </p>
                     </page>
                 </xpath>
                 
