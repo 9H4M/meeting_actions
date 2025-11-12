@@ -10,21 +10,19 @@ class MailActivity(models.Model):
 
     def action_done(self):
         """Mark activity as done - it will be logged in the meeting's chatter"""
-        # Store meeting reference and info before deletion
+        # Collect info before calling super (which will delete the activities)
+        activities_info = []
         for activity in self:
             if activity.calendar_event_id:
-                meeting = activity.calendar_event_id
-                activity_summary = activity.summary or activity.activity_type_id.name
-
-                # Mark as done (this will delete the activity and create a message)
-                super(MailActivity, activity).action_done()
-
-                # Add additional note to meeting
-                meeting.message_post(
-                    body="<b>Follow-up action completed:</b> %s" % activity_summary,
-                    subject="Follow-up Action Completed",
-                    subtype_id=self.env.ref("mail.mt_note").id,
+                activities_info.append(
+                    {
+                        "meeting": activity.calendar_event_id,
+                        "summary": activity.summary or activity.activity_type_id.name,
+                    }
                 )
 
-        # Return False to prevent view switching and just close/refresh
+        # Call parent method to mark as done (this deletes the activity)
+        result = super(MailActivity, self).action_done()
+
+        # Return close action to refresh the view
         return {"type": "ir.actions.act_window_close"}
